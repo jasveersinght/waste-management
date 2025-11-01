@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <!-- Dustbin body -->
+  <rect x="16" y="24" width="32" height="34" rx="2" fill="#10b981" stroke="#059669" stroke-width="2"/>
+  
+  <!-- Dustbin lid -->
+  <rect x="14" y="18" width="36" height="6" rx="2" fill="#34d399" stroke="#059669" stroke-width="2"/>
+  
+  <!-- Lid handle -->
+  <rect x="28" y="14" width="8" height="4" rx="2" fill="#6ee7b7"/>
+  
+  <!-- Vertical lines on bin -->
+  <line x1="24" y1="28" x2="24" y2="54" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
+  <line x1="32" y1="28" x2="32" y2="54" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
+  <line x1="40" y1="28" x2="40" y2="54" stroke="#059669" stroke-width="1.5" opacity="0.5"/>
+  
+  <!-- Recycling symbol -->
+  <circle cx="32" cy="40" r="8" fill="white" opacity="0.9"/>
+  <path d="M 32 34 L 35 38 L 29 38 Z M 28 42 L 31 46 L 28 46 Z M 36 42 L 36 46 L 33 46 Z" fill="#10b981"/>
+</svg>

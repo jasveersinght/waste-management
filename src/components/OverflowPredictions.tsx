@@ -20,7 +20,15 @@ interface OverflowPredictionsProps {
 }
 
 const OverflowPredictions = ({ predictions }: OverflowPredictionsProps) => {
-  const criticalPredictions = predictions.filter(p => p.risk === 'critical' || p.risk === 'high').slice(0, 5);
+  // Show all predictions sorted by risk and time until full
+  const sortedPredictions = [...predictions].sort((a, b) => {
+    const riskOrder = { critical: 0, high: 1, medium: 2, low: 3 };
+    const riskDiff = (riskOrder[a.risk as keyof typeof riskOrder] || 4) - (riskOrder[b.risk as keyof typeof riskOrder] || 4);
+    if (riskDiff !== 0) return riskDiff;
+    return a.hoursUntilFull - b.hoursUntilFull;
+  });
+  
+  const criticalPredictions = sortedPredictions;
 
   const getRiskColor = (risk: string) => {
     switch (risk) {
@@ -70,7 +78,9 @@ const OverflowPredictions = ({ predictions }: OverflowPredictionsProps) => {
           Detailed Overflow Predictions
         </CardTitle>
         <p className="text-sm text-muted-foreground mt-1">
-          Showing {criticalPredictions.length} bins requiring attention in the next 72 hours
+          {criticalPredictions.length > 0 
+            ? `Showing all ${criticalPredictions.length} bin${criticalPredictions.length !== 1 ? 's' : ''} with predictions`
+            : 'All bins are operating normally'}
         </p>
       </CardHeader>
       <CardContent>
@@ -166,12 +176,6 @@ const OverflowPredictions = ({ predictions }: OverflowPredictionsProps) => {
             })
           )}
         </div>
-        
-        {predictions.length > 5 && (
-          <div className="mt-4 text-center text-sm text-muted-foreground">
-            Showing top 5 priority bins. Total predictions: {predictions.length}
-          </div>
-        )}
       </CardContent>
     </Card>
   );

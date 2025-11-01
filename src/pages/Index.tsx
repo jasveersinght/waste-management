@@ -59,20 +59,24 @@ const Index = () => {
     longitude: ''
   });
 
-  const fetchBins = async () => {
+  const fetchBins = async (showLoading = false) => {
     try {
+      if (showLoading) setLoading(true);
+      
       const { data, error } = await supabase
         .from('waste_bins')
         .select('*')
         .order('bin_number');
 
       if (error) throw error;
+      
+      console.log('Bins fetched:', data?.length);
       setBins(data || []);
     } catch (error) {
       console.error('Error fetching bins:', error);
       toast.error("Failed to fetch bins");
     } finally {
-      setLoading(false);
+      if (showLoading) setLoading(false);
     }
   };
 
@@ -105,17 +109,33 @@ const Index = () => {
 
   const collectBin = async (binId: string) => {
     try {
+      console.log('Collecting bin:', binId);
+      toast.loading("Collecting bin...", { id: 'collect-bin' });
+      
       const { data, error } = await supabase.functions.invoke('collect-bin', {
         body: { binId }
       });
       
-      if (error) throw error;
-      toast.success(`Bin collected! Waste: ${data.wasteCollected} kg`);
-      fetchBins();
-      fetchPredictions();
+      if (error) {
+        console.error('Collection error:', error);
+        throw error;
+      }
+      
+      console.log('Collection response:', data);
+      
+      // Force immediate refresh of bins and predictions
+      await fetchBins();
+      await fetchPredictions();
+      
+      console.log('Data refreshed after collection');
+      
+      toast.success(`✅ Bin collected! Waste: ${data.wasteCollected} kg`, { id: 'collect-bin' });
+      
+      // Clear selection after collection
+      setTimeout(() => setSelectedBinId(null), 1500);
     } catch (error) {
       console.error('Error collecting bin:', error);
-      toast.error("Failed to collect bin");
+      toast.error("Failed to collect bin", { id: 'collect-bin' });
     }
   };
 
@@ -151,7 +171,7 @@ const Index = () => {
   };
 
   useEffect(() => {
-    fetchBins();
+    fetchBins(true); // Show loading on initial load
     fetchPredictions();
 
     // Subscribe to real-time updates
@@ -319,6 +339,14 @@ const Index = () => {
 
         <WasteCharts bins={bins} />
       </div>
+
+      <footer className="bg-muted/30 border-t mt-16">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+          <p className="text-center text-muted-foreground">
+            Smart Garbage Management System © 2025 Chennai
+          </p>
+        </div>
+      </footer>
     </div>
   );
 };

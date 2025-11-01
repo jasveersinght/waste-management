@@ -33,7 +33,7 @@ const Hero = () => {
           for a cleaner, greener Chennai
         </p>
 
-        <div className="flex flex-col sm:flex-row gap-4 justify-center mb-16">
+        <div className="flex justify-center mb-16">
           <Button 
             size="lg" 
             onClick={scrollToDashboard}
@@ -41,15 +41,6 @@ const Hero = () => {
           >
             View Dashboard
             <TrendingUp className="ml-2 w-5 h-5" />
-          </Button>
-          <Button 
-            size="lg" 
-            variant="outline"
-            onClick={scrollToDashboard}
-            className="border-2 border-white text-white hover:bg-white hover:text-primary transition-all duration-300 text-lg px-8 py-6"
-          >
-            Explore Map
-            <MapPin className="ml-2 w-5 h-5" />
           </Button>
         </div>
 

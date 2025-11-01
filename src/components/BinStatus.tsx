@@ -54,10 +54,11 @@ const BinStatus = ({ bins, selectedBinId, onCollectBin, onDeleteBin }: BinStatus
     });
   };
 
-  // Show only bins with fill level > 0 or selected bins
-  const visibleBins = bins.filter(bin => 
-    parseFloat(bin.fill_level.toString()) > 0 || bin.id === selectedBinId
-  ).slice(0, 3);
+  // Show bins with fill level > 0 or selected bins, sorted by fill level
+  const visibleBins = bins
+    .filter(bin => parseFloat(bin.fill_level.toString()) > 0 || bin.id === selectedBinId)
+    .sort((a, b) => parseFloat(b.fill_level.toString()) - parseFloat(a.fill_level.toString()))
+    .slice(0, 5); // Show top 5 bins
 
   return (
     <Card className="shadow-card h-full">
