@@ -1,0 +1,13 @@
+project_id = "odpjkbyelczrdkntgyin"
+
+[functions.bin-simulator]
+verify_jwt = false
+
+[functions.collect-bin]
+verify_jwt = false
+
+[functions.route-optimizer]
+verify_jwt = false
+
+[functions.overflow-predictor]
+verify_jwt = false
