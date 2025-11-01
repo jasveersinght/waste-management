@@ -4,10 +4,11 @@ import { toast } from "sonner";
 import Hero from "@/components/Hero";
 import StatsCards from "@/components/StatsCards";
 import WasteMap from "@/components/WasteMap";
+import BinStatus from "@/components/BinStatus";
 import OverflowPredictions from "@/components/OverflowPredictions";
 import WasteCharts from "@/components/WasteCharts";
 import { Button } from "@/components/ui/button";
-import { RefreshCw, Plus, Trash2 } from "lucide-react";
+import { RefreshCw, Plus } from "lucide-react";
 import {
   Dialog,
   DialogContent,
@@ -18,6 +19,8 @@ import {
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { MapPin } from "lucide-react";
 
 interface Bin {
   id: string;
@@ -29,6 +32,8 @@ interface Bin {
   status: string;
   total_collections: number;
   overflow_count: number;
+  last_updated: string;
+  last_collection: string | null;
 }
 
 interface Prediction {
@@ -278,41 +283,38 @@ const Index = () => {
           avgFillLevel={avgFillLevel}
         />
 
-        <div className="grid lg:grid-cols-3 gap-6 mb-8">
-          <div className="lg:col-span-2">
-            <WasteMap 
-              bins={bins} 
-              onBinClick={(binId) => {
-                setSelectedBinId(binId);
-                const bin = bins.find(b => b.id === binId);
-                if (bin && bin.fill_level > 0) {
-                  toast(
-                    <div className="flex items-start gap-3">
-                      <Trash2 className="w-5 h-5 text-primary mt-0.5" />
-                      <div>
-                        <p className="font-semibold mb-1">{bin.bin_number} - {bin.location_name}</p>
-                        <p className="text-sm text-muted-foreground mb-2">
-                          Fill Level: {parseFloat(bin.fill_level.toString()).toFixed(1)}%
-                        </p>
-                        <Button 
-                          size="sm" 
-                          onClick={() => collectBin(bin.id)}
-                          className="gradient-success text-white"
-                        >
-                          Collect Bin
-                        </Button>
-                      </div>
-                    </div>,
-                    { duration: 10000 }
-                  );
-                }
-              }}
-              selectedBinId={selectedBinId}
-            />
+        <div className="grid lg:grid-cols-2 gap-6 mb-8">
+          <div>
+            <Card className="shadow-card">
+              <CardHeader className="pb-3">
+                <CardTitle className="flex items-center gap-2">
+                  <MapPin className="w-5 h-5 text-primary" />
+                  Bin Locations
+                </CardTitle>
+                <p className="text-sm text-muted-foreground mt-1">
+                  Interactive map showing all waste bins across Chennai
+                </p>
+              </CardHeader>
+              <CardContent className="p-4">
+                <WasteMap 
+                  bins={bins} 
+                  onBinClick={(binId) => setSelectedBinId(binId)}
+                  selectedBinId={selectedBinId}
+                />
+              </CardContent>
+            </Card>
           </div>
           <div>
-            <OverflowPredictions predictions={predictions} />
+            <BinStatus 
+              bins={bins}
+              selectedBinId={selectedBinId}
+              onCollectBin={collectBin}
+            />
           </div>
+        </div>
+
+        <div className="mb-8">
+          <OverflowPredictions predictions={predictions} />
         </div>
 
         <WasteCharts bins={bins} />

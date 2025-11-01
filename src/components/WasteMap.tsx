@@ -208,7 +208,7 @@ const WasteMap = ({ bins, onBinClick, selectedBinId, routeCoordinates }: WasteMa
 
   return (
     <div className="relative">
-      <div id="map" className="h-[600px] rounded-xl shadow-elevated border-2 border-border" />
+      <div id="map" className="h-[500px] rounded-lg overflow-hidden" />
       
       {selectedBinId && (
         <div className="absolute top-4 right-4 z-[1000] flex gap-2">
