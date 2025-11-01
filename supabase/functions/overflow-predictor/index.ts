@@ -78,11 +78,22 @@ serve(async (req) => {
         bin.total_collections
       );
 
+      const now = new Date();
+      const lastCollectionDate = bin.last_collection ? new Date(bin.last_collection) : new Date(now.getTime() - 7 * 24 * 60 * 60 * 1000);
+      const hoursSinceCollection = Math.round((now.getTime() - lastCollectionDate.getTime()) / (1000 * 60 * 60));
+      const fillRate = parseFloat(bin.fill_level) / Math.max(hoursSinceCollection, 1);
+      
+      // Calculate estimated full date
+      const estimatedFullDate = new Date(now.getTime() + prediction.hoursUntilFull * 60 * 60 * 1000);
+
       return {
         binId: bin.id,
         binNumber: bin.bin_number,
         location: bin.location_name,
         currentFillLevel: parseFloat(bin.fill_level),
+        fillRate: Math.round(fillRate * 1000) / 1000, // Round to 3 decimals
+        hoursSinceCollection,
+        estimatedFullDate: estimatedFullDate.toISOString(),
         ...prediction,
         coordinates: {
           lat: parseFloat(bin.latitude),
